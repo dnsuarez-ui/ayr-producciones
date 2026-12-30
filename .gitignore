@@ -1,0 +1,15 @@
+# El repo es público: solo va el sitio y lo que lo genera.
+# Material original, fotos en bruto, referencias y notas internas quedan en esta computadora.
+/*
+!/.gitignore
+!/sitio/
+!/api/
+!/vercel.json
+!/diseno/
+/diseno/*
+!/diseno/herramientas/
+
+.DS_Store
+__pycache__/
+.env*
+.vercel/
