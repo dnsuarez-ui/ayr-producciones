@@ -68,7 +68,8 @@
       const ancho = logos.reduce((s, l) => s + l.offsetWidth, 0); if (!ancho) return;
       const veces = Math.ceil(cinta.clientWidth / ancho);
       for (let i = 1; i < veces * 2; i++) logos.forEach((l) => { const c = l.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.firstElementChild.alt = ''; fila.append(c); });
-      fila.style.setProperty('--vuelta', `${Math.round(ancho * veces / (cinta.clientWidth * .045))}s`);
+      // 56 px por segundo en celular, 84 en computadora
+      fila.style.setProperty('--vuelta', `${Math.round(ancho * veces / (40 + cinta.clientWidth * .04))}s`);
     };
     armar(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; armar(); } });
     new IntersectionObserver(([x]) => cinta.classList.toggle('a-la-vista', x.isIntersecting)).observe(cinta);
