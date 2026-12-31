@@ -20,7 +20,7 @@
   const entre = (v, a, b) => Math.min(b, Math.max(a, v));
   let W, H, SH, movil, util, visible = true, dibujar = () => {};
 
-  const medir = () => { W = escena.clientWidth; H = escena.clientHeight; SH = hero.querySelector('.hero-texto').clientHeight; movil = W < 768; util = hero.querySelector('.hero-bajada').offsetWidth; };
+  const medir = () => { W = escena.clientWidth; H = escena.clientHeight; SH = hero.querySelector('.hero-texto').clientHeight; movil = W < 768; util = W - 2 * hero.querySelector('.hero-bajada').offsetLeft; };
   medir();
 
   // Marco y escala de la foto para cada punto del recorrido. Lo usan las dos versiones.

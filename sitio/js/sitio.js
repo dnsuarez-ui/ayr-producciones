@@ -21,6 +21,10 @@
   const cabeza = $('#cabeza'), luz = $('.luz'), pinta = () => luz.classList.toggle('si', cabeza.classList.toggle('fondo', $('#nosotros').getBoundingClientRect().top <= cabeza.offsetHeight));
   addEventListener('scroll', pinta, { passive: true }); pinta();
 
+  /* WhatsApp flotante: se retira al llegar a Contacto, que ya lo tiene */
+  const flotante = $('.flotante');
+  new IntersectionObserver(([x]) => flotante.classList.toggle('fuera', x.isIntersecting || x.boundingClientRect.top < 0), { rootMargin: '0px 0px -30% 0px' }).observe($('#contacto'));
+
   /* Servicios: mouse en computadora; en celular, la fila que está al centro */
   $$('.filas h3').forEach((h) => { h.innerHTML = `<span>${h.textContent}</span>`; });
   const filas = $$('.filas li'), activar = (li) => filas.forEach((f) => f.classList.toggle('activa', f === li));
@@ -96,7 +100,7 @@
     gsap.timeline({ scrollTrigger: { trigger: nos, start: 'top 62%', end: 'top -4%', scrub: .7 } })
       .fromTo('.nosotros .etiqueta', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .5 }, 0)
       .fromTo(partir($('.nosotros-titulo')), antes(), { ...foco, duration: .8, stagger: .07, ease: 'power2.out' }, .1)
-      .fromTo('.clientes', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .7, ease: 'power2.out' }, '-=.45');
+      .fromTo(['.clientes-texto', '.clientes'], { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .7, stagger: .1, ease: 'power2.out' }, '-=.45');
     // Todo lo demás entra con el mismo gesto que los títulos, más corto: aparece, sube y entra en foco
     const chico = innerWidth < 768;
     const entrar = (els, disparo, op = {}) => gsap.fromTo(els, { autoAlpha: 0, y: 26, ...(chico ? {} : { filter: 'blur(6px)' }) }, { autoAlpha: 1, y: 0, ...(chico ? {} : { filter: 'blur(0px)' }), duration: CORTO, stagger: .07, ease: 'power3.out', clearProps: 'filter,transform,opacity,visibility', scrollTrigger: { trigger: disparo, start: INICIO, once: true }, ...op });
